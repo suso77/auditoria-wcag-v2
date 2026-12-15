@@ -19,15 +19,12 @@
 #
 # La ejecución NO se lanza sola en cada push: arrancar un lector de pantalla es
 # lento y frágil, y un fallo suyo no debería teñir de rojo un cambio de CSV. Se
-# lanza a mano (`workflow_dispatch`) y una vez por semana.
+# lanza solo a mano (`workflow_dispatch`). La ejecución semanal programada se
+# retiró el 15/12/2026: fallaba sin dejar artefactos y no debe saltar sola.
 name: NVDA (Windows)
 
 on:
   workflow_dispatch:
-  schedule:
-    # Lunes a las 06:00 UTC. Semanal: el objetivo es detectar que una versión
-    # nueva de NVDA cambia lo que anuncia, y eso no pasa todos los días.
-    - cron: "0 6 * * 1"
 
 defaults:
   run:

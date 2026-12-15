@@ -70,7 +70,9 @@ test("CLI: --json sobre una entrada ilegible da un objeto SIN barreras ni summar
 });
 
 test("CLI: un directorio en vez de un fichero también es salida 3", async () => {
-  const r = await run(["/tmp"]);
+  // La carpeta del propio test: existe en cualquier sistema. «/tmp» no existe en
+  // Windows, y allí el CLI respondía «no existe» en vez de «es un directorio».
+  const r = await run([__dirname]);
   assert.equal(r.code, 3);
   assert.match(r.stderr, /directorio/);
 });
